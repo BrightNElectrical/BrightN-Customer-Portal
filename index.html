@@ -6,16 +6,16 @@
   <title>BrightN Electrical — Estimate Approval</title>
 
   <!-- Open Graph / SMS Rich Link Preview Tags -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="BrightN Electrical">
-<meta property="og:title" content="BrightN Estimate">
-<meta property="og:description" content="Review your scope of work, terms and conditions, and submit your electronic approval.">
-<meta property="og:image" content="https://brightnelectrical.github.io/BrightN-Customer-Portal/preview.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://brightnelectrical.github.io/BrightN-Customer-Portal/">
-<meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BrightN Electrical">
+  <meta property="og:title" content="BrightN Estimate">
+  <meta property="og:description" content="Review your scope of work, terms and conditions, and submit your electronic approval.">
+  <meta property="og:image" content="https://brightnelectrical.github.io/BrightN-Customer-Portal/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://brightnelectrical.github.io/BrightN-Customer-Portal/">
+  <meta name="twitter:card" content="summary_large_image">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -609,6 +609,7 @@
   <script>
     var API_URL = 'https://script.google.com/macros/s/AKfycbzoabDxWh0_iIx01mkpd5JMoR68QfC_UAsxOqHmdJe7CD0tPTuf6KXxXODgF5QBer-U8g/exec';
     var QUOTE_FILE_ID = '';
+    var EST_NUMBER = '';
     var SOURCE_CHANNEL = 'sms';
     var PORTAL_DOC_TYPE = 'estimate';
     var loadedJobMeta = {};
@@ -950,15 +951,20 @@
     window.onload = function() {
       var params = new URLSearchParams(window.location.search);
       QUOTE_FILE_ID = (params.get('id') || '').trim();
+      EST_NUMBER = (params.get('est') || '').trim();
       SOURCE_CHANNEL = ((params.get('src') || 'sms').trim().toLowerCase() === 'email') ? 'email' : 'sms';
       PORTAL_DOC_TYPE = ((params.get('type') || 'estimate').trim().toLowerCase() === 'invoice') ? 'invoice' : 'estimate';
 
-      if (!QUOTE_FILE_ID) {
+      if (!QUOTE_FILE_ID && !EST_NUMBER) {
         document.getElementById('heroClientName').textContent = 'Invalid Link';
         document.getElementById('heroClientAddress').textContent = 'Please check the link sent by BrightN Electrical.';
-        showBanner('<div style="color:#B91C1C; font-weight:700;">Missing document ID in link.</div>', false);
+        showBanner('<div style="color:#B91C1C; font-weight:700;">Missing document ID or estimate number in link.</div>', false);
         return;
       }
+
+      var lookupParam = QUOTE_FILE_ID
+        ? ('&id=' + encodeURIComponent(QUOTE_FILE_ID))
+        : ('&est=' + encodeURIComponent(EST_NUMBER));
 
       if (PORTAL_DOC_TYPE === 'invoice') {
         document.title = 'BrightN Electrical — Customer Invoice';
@@ -968,7 +974,7 @@
         document.getElementById('heroClientAddress').textContent = 'Please wait while we retrieve your invoice';
         document.getElementById('stateMessageBox').innerHTML = '<div style="font-weight:700; color:#475569;">Loading invoice details...</div>';
 
-        fetch(API_URL + '?api=1&type=invoice&id=' + encodeURIComponent(QUOTE_FILE_ID))
+        fetch(API_URL + '?api=1&type=invoice' + lookupParam)
           .then(function(r) { return r.json(); })
           .then(function(res) {
             if (!res || !res.success) {
@@ -977,6 +983,7 @@
               showBanner('<div style="color:#B91C1C; font-weight:700;">' + escapeHtml(res ? res.error : 'Unable to load invoice.') + '</div>', false);
               return;
             }
+            if (res.fileId) QUOTE_FILE_ID = res.fileId;
             var job = res.job || {}; var sum = res.summary || {};
             loadedJobMeta = job;
             var addrParts = splitAddressLines(job.address);
@@ -1032,7 +1039,7 @@
         return;
       }
 
-      fetch(API_URL + '?api=1&type=estimate&id=' + encodeURIComponent(QUOTE_FILE_ID))
+      fetch(API_URL + '?api=1&type=estimate' + lookupParam)
         .then(function(r) { return r.json(); })
         .then(function(res) {
           if (!res || !res.success) {
@@ -1041,6 +1048,7 @@
             showBanner('<div style="color:#B91C1C; font-weight:700;">' + escapeHtml(res ? res.error : 'Unable to load quote.') + '</div>', false);
             return;
           }
+          if (res.fileId) QUOTE_FILE_ID = res.fileId;
           var job = res.job || {}; var sum = res.summary || {};
           loadedJobMeta = job;
           var addrParts = splitAddressLines(job.address);
