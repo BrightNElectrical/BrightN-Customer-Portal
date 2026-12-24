@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BrightN Electrical — Estimate Approval</title>
+
+  <!-- Open Graph / SMS Rich Link Preview Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BrightN Electrical — Estimate Approval">
+  <meta property="og:description" content="Review your scope of work, terms and conditions, and submit your electronic approval.">
+  <meta property="og:image" content="https://drive.google.com/thumbnail?id=1S9ttISPnnrCUB6OF0NXZaixHKHO-rpOb&sz=w1000">
+  <meta property="og:url" content="https://service940.github.io/BrightN-Customer-Portal/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F4F7FB;
+      --surface: #FFFFFF;
+      --ink-black: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --accent-blue: #0284C7;
+      --accent-sky: #0EA5E9;
+      --border-soft: #E2E8F0;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      overscroll-behavior-y: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--ink-black);
+      font-family: var(--font-sans);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mint-hero {
+      position: relative;
+      background: linear-gradient(155deg, #0284C7 0%, #0EA5E9 52%, #38BDF8 100%);
+      color: #FFFFFF;
+      padding: 20px 20px 44px;
+      overflow: hidden;
+    }
+
+    #smokeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .mint-hero-inner { position: relative; z-index: 2; }
+
+    .hero-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .hero-brand-logo {
+      height: 76px;
+      width: auto;
+      max-width: 280px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(15, 23, 42, 0.18));
+    }
+
+    .hero-portal-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-customer-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-customer-info { flex: 1; min-width: 0; }
+
+    .hero-customer-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero-customer-address {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .hero-customer-city, .hero-customer-postal {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 1px;
+    }
+
+    .hero-est-badge {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.26);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-overlap {
+      position: relative;
+      z-index: 3;
+      margin-top: -22px;
+      background: var(--bg-page);
+      border-radius: 26px 26px 0 0;
+      padding: 18px 14px 36px;
+      flex: 1;
+    }
+
+    .portal-tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #E2E8F0;
+      padding: 5px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+    }
+
+    .portal-tab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 11px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .portal-tab-btn.active {
+      background: #FFFFFF;
+      color: #0284C7;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .portal-tab-panel { display: none; }
+    .portal-tab-panel.active { display: block; }
+
+    .vf-summary-card, .terms-card, .sign-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E5EAEF;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .vf-summary-header, .terms-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .terms-card-header { padding-bottom: 12px; border-bottom: 1.5px solid #E2E8F0; }
+
+    .vf-summary-title, .terms-card-title, .sign-card-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-black);
+      margin: 0;
+    }
+
+    .sign-card-title { margin-bottom: 14px; }
+
+    .vf-summary-est-num {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0284C7;
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    .vf-scope-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      text-transform: uppercase;
+    }
+
+    .vf-scope-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .vf-scope-row:last-child { border-bottom: none; }
+    .vf-scope-desc { flex: 1; font-weight: 600; color: var(--ink-black); }
+    .vf-scope-qty {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      white-space: nowrap;
+      text-align: right;
+      min-width: 44px;
+    }
+
+    .vf-summary-totals {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1.5px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vf-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .vf-total-row strong { font-weight: 700; color: var(--ink-black); }
+
+    .vf-total-row.vf-grand-total {
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1.5px solid #E2E8F0;
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink-black);
+    }
+
+    .vf-total-row.vf-grand-total strong {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: #0284C7;
+      letter-spacing: -0.01em;
+    }
+
+    .terms-body { font-size: 13.5px; line-height: 1.62; color: #334155; text-wrap: pretty; overflow-wrap: break-word; }
+    .tc-section { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #F1F5F9; }
+    .tc-section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+    .tc-heading { font-family: var(--font-display); font-size: 13.5px; font-weight: 800; color: var(--ink-black); margin: 0 0 6px; }
+    .tc-text { margin: 0 0 8px; }
+    .tc-text:last-child { margin-bottom: 0; }
+    .tc-clauses { display: flex; flex-direction: column; gap: 7px; margin: 4px 0 0; }
+    .tc-clause-item { display: flex; align-items: flex-start; gap: 8px; }
+    .tc-clause-num { font-family: var(--font-display); font-size: 12.5px; font-weight: 700; color: #0284C7; min-width: 22px; flex-shrink: 0; }
+    .tc-clause-copy { flex: 1; text-wrap: pretty; }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-black);
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .text-input:focus {
+      background: #FFFFFF;
+      border-color: #0EA5E9;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18);
+    }
+
+    .sig-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .clear-sig-btn {
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #475569;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sig-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      border: 2px dashed #94A3B8;
+      border-radius: 18px;
+      background: #F8FAFC;
+      overflow: hidden;
+      touch-action: none;
+      margin-bottom: 12px;
+    }
+
+    .sig-canvas-wrap.has-ink { border-style: solid; border-color: #0284C7; background: #FFFFFF; }
+    canvas#signaturePad { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+    .sig-placeholder {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; font-family: var(--font-display); font-size: 13px; font-weight: 700; color: #94A3B8;
+    }
+
+    .terms-note { font-size: 12px; color: #64748B; line-height: 1.45; margin: 0 0 14px; }
+    .terms-link-inline { color: #0284C7; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+    .btn-accept {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1.5px solid #0284C7;
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(14, 165, 233, 0.32);
+    }
+
+    .btn-accept:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .status-banner {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .status-banner.is-success {
+      border-color: #86EFAC;
+      background: linear-gradient(180deg, #FFFFFF 35%, #F0FDF4 100%);
+    }
+
+    .check-circle {
+      width: 54px; height: 54px; border-radius: 999px; background: #16A34A; color: #FFFFFF;
+      font-size: 26px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 12px; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+    }
+
+    .post-sign-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; text-align: left; }
+    .btn-pdf-download {
+      width: 100%; padding: 14px 16px; border-radius: 15px; border: 1.5px solid #0284C7;
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%); color: #FFFFFF;
+      font-family: var(--font-display); font-size: 14.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.25); text-align: center;
+    }
+    .btn-pdf-download:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-pdf-email-secondary {
+      width: 100%; padding: 13px 16px; border-radius: 15px; border: 1.5px solid #CBD5E1;
+      background: #FFFFFF; color: #0F172A; font-family: var(--font-display);
+      font-size: 14px; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .btn-pdf-email-secondary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .pdf-email-inline-box {
+      margin-top: 8px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #CBD5E1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="mint-hero">
+      <canvas id="smokeCanvas"></canvas>
+      <div class="mint-hero-inner">
+        <div class="hero-top-bar">
+          <img
+            src="https://drive.google.com/thumbnail?id=1S9ttISPnnrCUB6OF0NXZaixHKHO-rpOb&sz=w1000"
+            alt="BrightN Electrical"
+            class="hero-brand-logo"
+          >
+          <span class="hero-portal-pill">Client Approval</span>
+        </div>
+
+        <div class="hero-customer-row">
+          <div class="hero-customer-info">
+            <div class="hero-customer-name" id="heroClientName">Loading Estimate...</div>
+            <div class="hero-customer-address" id="heroClientAddress">Please wait while we retrieve your quote</div>
+            <div class="hero-customer-city" id="heroClientCity" style="display: none;"></div>
+            <div class="hero-customer-postal" id="heroClientPostal" style="display: none;"></div>
+          </div>
+          <div class="hero-est-badge" id="heroEstBadge" style="display: none;"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="sheet-overlap">
+      <div id="stateMessageBox" class="status-banner">
+        <div style="font-weight:700; color:#475569;">Loading estimate details...</div>
+      </div>
+
+      <div id="approvalContentWrap" style="display:none;">
+        <div class="portal-tab-bar" role="tablist">
+          <button type="button" id="tabBtnEstimate" class="portal-tab-btn active" onclick="switchPortalTab('estimate')">
+            Estimate Summary
+          </button>
+          <button type="button" id="tabBtnTerms" class="portal-tab-btn" onclick="switchPortalTab('terms')">
+            Terms &amp; Conditions
+          </button>
+        </div>
+
+        <div id="tabPanelEstimate" class="portal-tab-panel active">
+          <div class="vf-summary-card">
+            <div class="vf-summary-header">
+              <h3 class="vf-summary-title">Scope of Work</h3>
+              <div class="vf-summary-est-num" id="cardEstNum"></div>
+            </div>
+
+            <div class="vf-scope-header">
+              <span>Description</span>
+              <span>Qty</span>
+            </div>
+            <div id="scopeItemsContainer"></div>
+
+            <div class="vf-summary-totals">
+              <div class="vf-total-row">
+                <span>Subtotal (Before HST)</span>
+                <strong id="sumSubtotal">$0.00</strong>
+              </div>
+              <div class="vf-total-row" id="sumAdjustmentRow" style="display:none;">
+                <span>Adjustment</span>
+                <strong id="sumAdjustment">$0.00</strong>
+              </div>
+              <div class="vf-total-row">
+                <span>HST (13%)</span>
+                <strong id="sumHst">$0.00</strong>
+              </div>
+              <div class="vf-total-row vf-grand-total">
+                <span>Estimate Total</span>
+                <strong id="sumTotal">$0.00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tabPanelTerms" class="portal-tab-panel">
+          <div class="terms-card">
+            <div class="terms-card-header">
+              <h3 class="terms-card-title">Terms and Conditions of Service</h3>
+              <div class="vf-summary-est-num" id="termsEstNum"></div>
+            </div>
+
+            <div class="terms-body">
+              <div class="tc-section">
+                <h4 class="tc-heading">Estimate Validity</h4>
+                <p class="tc-text">This estimate remains valid for a period of 15 days from the date of issuance. Due to potential fluctuations in the cost of materials, estimates accepted after this period may be subject to a price adjustment.</p>
+              </div>
+              <div class="tc-section">
+                <h4 class="tc-heading">Payment Terms</h4>
+                <div class="tc-clauses">
+                  <div class="tc-clause-item"><span class="tc-clause-num">i)</span><span class="tc-clause-copy">Standard invoices are payable upon receipt.</span></div>
+                  <div class="tc-clause-item"><span class="tc-clause-num">ii)</span><span class="tc-clause-copy">For larger projects a deposit may be required.</span></div>
+                  <div class="tc-clause-item"><span class="tc-clause-num">iii)</span><span class="tc-clause-copy">A progress payment of 60% of the total contract value is required upon completion of the rough-in stage, and the remaining balance is due upon project completion and final inspection.</span></div>
+                  <div class="tc-clause-item"><span class="tc-clause-num">iv)</span><span class="tc-clause-copy">Any accounts remaining unpaid beyond the 30-day mark will be subject to an interest charge of 2% per month.</span></div>
+                </div>
+              </div>
+              <div class="tc-section">
+                <h4 class="tc-heading">Scope of Work and Change Orders</h4>
+                <p class="tc-text">The estimate provided covers only the work specifically outlined in the proposal. Any additional work requested that is not detailed in the initial scope will require a written change order signed by both parties. Once the change is agreed upon by both parties, the work will be completed at an additional cost as outlined in the change order.</p>
+              </div>
+              <div class="tc-section">
+                <h4 class="tc-heading">Code Compliance</h4>
+                <p class="tc-text">All work performed by BrightN Electrical will comply with the Ontario Electrical Safety Code and all applicable provincial and local regulations. Deviations that fall outside of these regulations will not be accepted.</p>
+              </div>
+              <div class="tc-section">
+                <h4 class="tc-heading">ESA Notification and Inspection</h4>
+                <div class="tc-clauses">
+                  <div class="tc-clause-item"><span class="tc-clause-num">i)</span><span class="tc-clause-copy">For all applicable projects, we will file a notification of work with the Electrical Safety Authority (ESA).</span></div>
+                  <div class="tc-clause-item"><span class="tc-clause-num">ii)</span><span class="tc-clause-copy">The customer is responsible for providing the ESA inspector with reasonable access to the property for all necessary inspection purposes.</span></div>
+                  <div class="tc-clause-item"><span class="tc-clause-num">iii)</span><span class="tc-clause-copy">The final ESA Certificate of Inspection will be provided upon project completion and once final payment has been received.</span></div>
+                </div>
+              </div>
+              <div class="tc-section">
+                <h4 class="tc-heading">Warranty</h4>
+                <p class="tc-text">BrightN Electrical provides a one year warranty on workmanship and material supplied by the company. The warranty covers defects related to installation or supplied materials. It does not cover damage caused by misuse, alterations performed by others, normal wear and tear, or external factors beyond our control.</p>
+                <p class="tc-text">BrightN Electrical is not responsible for defects, delays, or compatibility issues related to materials, fixtures, or equipment supplied by the customer.</p>
+              </div>
+              <div class="tc-section">
+                <h4 class="tc-heading">Unforeseen Conditions</h4>
+                <p class="tc-text">If unforeseen conditions are discovered during the course of work, such as hidden structural defects, unsafe existing wiring, or concealed damage, additional work may be required. The customer will be notified and a revised estimate or written change order will be provided before additional work will proceed.</p>
+              </div>
+              <div class="tc-section">
+                <h4 class="tc-heading">Permit or Inspection Delays</h4>
+                <p class="tc-text">BrightN Electrical is not responsible for project delays caused by permit approvals, ESA inspection scheduling, or other third-party regulatory processes beyond our control.</p>
+              </div>
+              <div class="tc-section">
+                <h4 class="tc-heading">Acceptance of Terms</h4>
+                <p class="tc-text">By signing this document, the customer acknowledges and agrees to the service conditions and payment terms as outlined above.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sign-card" id="signatureFormCard">
+          <h3 class="sign-card-title">Customer Approval &amp; Signature</h3>
+          <label class="field-label" for="customerPrintedName">Full Name *</label>
+          <input type="text" id="customerPrintedName" class="text-input" placeholder="Enter your full name">
+
+          <div class="sig-header-row">
+            <label class="field-label" style="margin-bottom:0;">Draw Signature Below *</label>
+            <button type="button" class="clear-sig-btn" onclick="clearSignaturePad()">Clear</button>
+          </div>
+
+          <div class="sig-canvas-wrap" id="sigCanvasWrap">
+            <canvas id="signaturePad"></canvas>
+            <div class="sig-placeholder" id="sigPlaceholder">Sign here with finger or mouse</div>
+          </div>
+
+          <p class="terms-note">
+            By signing above and tapping <strong>Accept &amp; Sign Estimate</strong>, you acknowledge and agree to our <span class="terms-link-inline" onclick="switchPortalTab('terms')">Terms and Conditions of Service</span>.
+          </p>
+
+          <button type="button" id="btnSubmitApproval" class="btn-accept" onclick="submitApprovalForm()">
+            Accept &amp; Sign Estimate
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    var API_URL = 'https://script.google.com/macros/s/AKfycbzoabDxWh0_iIx01mkpd5JMoR68QfC_UAsxOqHmdJe7CD0tPTuf6KXxXODgF5QBer-U8g/exec';
+    var QUOTE_FILE_ID = '';
+    var SOURCE_CHANNEL = 'sms';
+    var PORTAL_DOC_TYPE = 'estimate';
+    var loadedJobMeta = {};
+    var canvas, ctx;
+    var isDrawing = false;
+    var hasSignatureInk = false;
+
+    function apiPost(payload) {
+      return fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(function(r) { return r.json(); });
+    }
+
+    function switchPortalTab(tabName) {
+      var btnEst = document.getElementById('tabBtnEstimate');
+      var btnTerms = document.getElementById('tabBtnTerms');
+      var panelEst = document.getElementById('tabPanelEstimate');
+      var panelTerms = document.getElementById('tabPanelTerms');
+      if (tabName === 'terms') {
+        btnEst.classList.remove('active'); btnTerms.classList.add('active');
+        panelEst.classList.remove('active'); panelTerms.classList.add('active');
+      } else {
+        btnTerms.classList.remove('active'); btnEst.classList.add('active');
+        panelTerms.classList.remove('active'); panelEst.classList.add('active');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatEstimateNum(rawVal) {
+      var cleaned = String(rawVal || '').replace(/^#|^estimate\s*/i, '').trim();
+      if (!cleaned) return '';
+      if (/^\d+$/.test(cleaned)) {
+        while (cleaned.length < 4) cleaned = '0' + cleaned;
+      }
+      return cleaned;
+    }
+
+    function splitAddressLines(fullAddress) {
+      var raw = String(fullAddress || '').trim();
+      if (!raw) return { street: '', cityProv: '', postal: '' };
+      var postalMatch = raw.match(/\b([A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d)\b/);
+      var postal = '';
+      var withoutPostal = raw;
+      if (postalMatch) {
+        postal = postalMatch[1].toUpperCase().replace(/^([A-Z]\d[A-Z])\s*(\d[A-Z]\d)$/, '$1 $2');
+        withoutPostal = raw.replace(postalMatch[0], '').replace(/,\s*$/, '').trim();
+      }
+      var commaIdx = withoutPostal.indexOf(',');
+      if (commaIdx === -1) return { street: withoutPostal, cityProv: '', postal: postal };
+      return {
+        street: withoutPostal.slice(0, commaIdx).trim(),
+        cityProv: withoutPostal.slice(commaIdx + 1).replace(/,\s*$/, '').trim(),
+        postal: postal
+      };
+    }
+
+    function initSignatureCanvas() {
+      canvas = document.getElementById('signaturePad');
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+      function resizeCanvas() {
+        var rect = canvas.parentElement.getBoundingClientRect();
+        var ratio = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = rect.width * ratio;
+        canvas.height = rect.height * ratio;
+        ctx.scale(ratio, ratio);
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+      }
+      resizeCanvas();
+      window.addEventListener('resize', function() { if (!hasSignatureInk) resizeCanvas(); });
+
+      function getPos(e) {
+        var rect = canvas.getBoundingClientRect();
+        var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+      function startDraw(e) {
+        e.preventDefault(); isDrawing = true;
+        var pos = getPos(e);
+        ctx.beginPath(); ctx.moveTo(pos.x, pos.y);
+        if (!hasSignatureInk) {
+          hasSignatureInk = true;
+          document.getElementById('sigPlaceholder').style.display = 'none';
+          document.getElementById('sigCanvasWrap').classList.add('has-ink');
+        }
+      }
+      function moveDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        var pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y); ctx.stroke();
+      }
+      function endDraw() { isDrawing = false; }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    function clearSignaturePad() {
+      if (!canvas || !ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSignatureInk = false;
+      document.getElementById('sigPlaceholder').style.display = 'flex';
+      document.getElementById('sigCanvasWrap').classList.remove('has-ink');
+    }
+
+    function showBanner(html, isSuccess) {
+      var box = document.getElementById('stateMessageBox');
+      box.style.display = 'block';
+      box.className = 'status-banner' + (isSuccess ? ' is-success' : '');
+      box.innerHTML = html;
+    }
+
+    function buildPostSignatureBannerHtml(titleText, subtitleText) {
+      var emailBtnLabel = (SOURCE_CHANNEL === 'email') ? 'Receive PDF Copy in Separate Email' : 'Receive by Email';
+      var prefillEmail = escapeHtml(loadedJobMeta.email || '');
+      var showInputImmediately = (SOURCE_CHANNEL === 'email' && !prefillEmail);
+
+      return (
+        '<div class="check-circle">✓</div>' +
+        '<h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:20px;">' + titleText + '</h3>' +
+        '<p style="margin:0; color:#475569; font-size:14px;">' + subtitleText + '</p>' +
+        '<div class="post-sign-actions">' +
+          '<button type="button" id="btnDownloadSignedPdf" class="btn-pdf-download" onclick="handleDownloadSignedPdf()">Download Signed PDF Copy</button>' +
+          '<button type="button" id="btnTriggerEmailPdf" class="btn-pdf-email-secondary" onclick="handleEmailSignedPdfClick()">' + emailBtnLabel + '</button>' +
+          '<div id="postSignEmailPromptWrap" class="pdf-email-inline-box" style="display:' + (showInputImmediately ? 'block' : 'none') + ';">' +
+            '<label class="field-label" for="postSignCustomerEmail">Enter Your Email Address</label>' +
+            '<input type="email" id="postSignCustomerEmail" class="text-input" style="margin-bottom:10px;" placeholder="you@example.com" value="' + prefillEmail + '">' +
+            '<button type="button" id="btnConfirmSendSignedPdf" class="btn-pdf-download" onclick="sendSignedPdfNow()">Send Signed PDF to Email →</button>' +
+          '</div>' +
+          '<div id="postSignPdfStatus" style="font-size:13px; font-weight:700; color:#15803D; text-align:center; display:none;"></div>' +
+        '</div>'
+      );
+    }
+
+    function handleDownloadSignedPdf() {
+      var btn = document.getElementById('btnDownloadSignedPdf');
+      var statusEl = document.getElementById('postSignPdfStatus');
+      if (btn) { btn.disabled = true; btn.textContent = 'Generating Signed PDF...'; }
+
+      apiPost({ action: 'getEstimatePdf', fileId: QUOTE_FILE_ID })
+        .then(function(res) {
+          if (btn) { btn.disabled = false; btn.textContent = 'Download Signed PDF Copy'; }
+          if (res && res.success && res.base64) {
+            var byteChars = atob(res.base64);
+            var byteNumbers = new Array(byteChars.length);
+            for (var i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
+            var blob = new Blob([new Uint8Array(byteNumbers)], { type: 'application/pdf' });
+            var link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = res.fileName || 'BrightN_Signed_Estimate.pdf';
+            document.body.appendChild(link); link.click(); document.body.removeChild(link);
+            if (statusEl) { statusEl.style.color = '#15803D'; statusEl.textContent = 'Signed PDF downloaded ✓'; statusEl.style.display = 'block'; }
+          } else {
+            alert('Error generating PDF: ' + (res ? res.error : 'Unknown error'));
+          }
+        })
+        .catch(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = 'Download Signed PDF Copy'; }
+          alert('PDF error: ' + err.message);
+        });
+    }
+
+    function handleEmailSignedPdfClick() {
+      var wrap = document.getElementById('postSignEmailPromptWrap');
+      var input = document.getElementById('postSignCustomerEmail');
+      if (SOURCE_CHANNEL === 'email' && loadedJobMeta.email && loadedJobMeta.email.indexOf('@') !== -1) {
+        if (input) input.value = loadedJobMeta.email;
+        sendSignedPdfNow();
+        return;
+      }
+      if (wrap) { wrap.style.display = 'block'; if (input) input.focus(); }
+    }
+
+    function sendSignedPdfNow() {
+      var input = document.getElementById('postSignCustomerEmail');
+      var emailVal = (input ? input.value : (loadedJobMeta.email || '')).trim();
+      var confirmBtn = document.getElementById('btnConfirmSendSignedPdf');
+      var triggerBtn = document.getElementById('btnTriggerEmailPdf');
+      var statusEl = document.getElementById('postSignPdfStatus');
+
+      if (!emailVal || emailVal.indexOf('@') === -1) {
+        alert('Please enter a valid email address.');
+        if (input) input.focus();
+        return;
+      }
+      if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = 'Sending PDF...'; }
+      if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = 'Sending Signed PDF...'; }
+
+      apiPost({
+        action: 'emailEstimatePdf',
+        fileId: QUOTE_FILE_ID,
+        customerEmail: emailVal,
+        customerName: loadedJobMeta.clientName || 'Valued Customer',
+        estimateNumber: formatEstimateNum(loadedJobMeta.estimateNumber)
+      })
+        .then(function(res) {
+          if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = 'Send Signed PDF to Email →'; }
+          if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.textContent = (SOURCE_CHANNEL === 'email') ? 'Receive PDF Copy in Separate Email' : 'Receive by Email';
+          }
+          if (res && res.success) {
+            loadedJobMeta.email = emailVal;
+            var wrap = document.getElementById('postSignEmailPromptWrap');
+            if (wrap) wrap.style.display = 'none';
+            if (statusEl) { statusEl.style.color = '#15803D'; statusEl.textContent = 'Signed PDF sent to ' + emailVal + ' ✓'; statusEl.style.display = 'block'; }
+          } else {
+            alert('Error: ' + (res ? res.error : 'Unable to send email.'));
+          }
+        })
+        .catch(function(err) {
+          if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = 'Send Signed PDF to Email →'; }
+          if (triggerBtn) triggerBtn.disabled = false;
+          alert('Email error: ' + err.message);
+        });
+    }
+
+    function buildInvoiceActionsBannerHtml(invoiceDate) {
+      var emailBtnLabel = (SOURCE_CHANNEL === 'email') ? 'Receive Invoice PDF in Separate Email' : 'Receive by Email';
+      var prefillEmail = escapeHtml(loadedJobMeta.email || '');
+      var showInputImmediately = (SOURCE_CHANNEL === 'email' && !prefillEmail);
+      var subText = invoiceDate
+        ? ('Invoice Date: <strong>' + escapeHtml(invoiceDate) + '</strong>. Download or email your official PDF copy below:')
+        : 'Download or email your official PDF copy below:';
+
+      return (
+        '<h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:20px;">Invoice Ready</h3>' +
+        '<p style="margin:0; color:#475569; font-size:14px;">' + subText + '</p>' +
+        '<div class="post-sign-actions">' +
+          '<button type="button" id="btnDownloadInvoicePdf" class="btn-pdf-download" onclick="handleDownloadInvoicePdf()">Download Invoice PDF</button>' +
+          '<button type="button" id="btnTriggerEmailInvoicePdf" class="btn-pdf-email-secondary" onclick="handleEmailInvoicePdfClick()">' + emailBtnLabel + '</button>' +
+          '<div id="invEmailPromptWrap" class="pdf-email-inline-box" style="display:' + (showInputImmediately ? 'block' : 'none') + ';">' +
+            '<label class="field-label" for="invPortalCustomerEmail">Enter Your Email Address</label>' +
+            '<input type="email" id="invPortalCustomerEmail" class="text-input" style="margin-bottom:10px;" placeholder="you@example.com" value="' + prefillEmail + '">' +
+            '<button type="button" id="btnConfirmSendInvoicePdf" class="btn-pdf-download" onclick="sendInvoicePdfNow()">Send Invoice PDF to Email →</button>' +
+          '</div>' +
+          '<div id="invPortalPdfStatus" style="font-size:13px; font-weight:700; color:#15803D; text-align:center; display:none;"></div>' +
+        '</div>'
+      );
+    }
+
+    function handleDownloadInvoicePdf() {
+      var btn = document.getElementById('btnDownloadInvoicePdf');
+      var statusEl = document.getElementById('invPortalPdfStatus');
+      if (btn) { btn.disabled = true; btn.textContent = 'Generating Invoice PDF...'; }
+
+      apiPost({ action: 'getInvoicePdf', fileId: QUOTE_FILE_ID })
+        .then(function(res) {
+          if (btn) { btn.disabled = false; btn.textContent = 'Download Invoice PDF'; }
+          if (res && res.success && res.base64) {
+            var byteChars = atob(res.base64);
+            var byteNumbers = new Array(byteChars.length);
+            for (var i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
+            var blob = new Blob([new Uint8Array(byteNumbers)], { type: 'application/pdf' });
+            var link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = res.fileName || 'BrightN_Invoice.pdf';
+            document.body.appendChild(link); link.click(); document.body.removeChild(link);
+            if (statusEl) { statusEl.style.color = '#15803D'; statusEl.textContent = 'Invoice PDF downloaded ✓'; statusEl.style.display = 'block'; }
+          } else {
+            alert('Error generating PDF: ' + (res ? res.error : 'Unknown error'));
+          }
+        })
+        .catch(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = 'Download Invoice PDF'; }
+          alert('PDF error: ' + err.message);
+        });
+    }
+
+    function handleEmailInvoicePdfClick() {
+      var wrap = document.getElementById('invEmailPromptWrap');
+      var input = document.getElementById('invPortalCustomerEmail');
+      if (SOURCE_CHANNEL === 'email' && loadedJobMeta.email && loadedJobMeta.email.indexOf('@') !== -1) {
+        if (input) input.value = loadedJobMeta.email;
+        sendInvoicePdfNow();
+        return;
+      }
+      if (wrap) { wrap.style.display = 'block'; if (input) input.focus(); }
+    }
+
+    function sendInvoicePdfNow() {
+      var input = document.getElementById('invPortalCustomerEmail');
+      var emailVal = (input ? input.value : (loadedJobMeta.email || '')).trim();
+      var confirmBtn = document.getElementById('btnConfirmSendInvoicePdf');
+      var triggerBtn = document.getElementById('btnTriggerEmailInvoicePdf');
+      var statusEl = document.getElementById('invPortalPdfStatus');
+
+      if (!emailVal || emailVal.indexOf('@') === -1) {
+        alert('Please enter a valid email address.');
+        if (input) input.focus();
+        return;
+      }
+      if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = 'Sending PDF...'; }
+      if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = 'Sending Invoice PDF...'; }
+
+      apiPost({
+        action: 'emailInvoicePdf',
+        fileId: QUOTE_FILE_ID,
+        customerEmail: emailVal,
+        customerName: loadedJobMeta.clientName || 'Valued Customer',
+        invoiceNumber: formatEstimateNum(loadedJobMeta.invoiceNumber)
+      })
+        .then(function(res) {
+          if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = 'Send Invoice PDF to Email →'; }
+          if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.textContent = (SOURCE_CHANNEL === 'email') ? 'Receive Invoice PDF in Separate Email' : 'Receive by Email';
+          }
+          if (res && res.success) {
+            loadedJobMeta.email = emailVal;
+            var wrap = document.getElementById('invEmailPromptWrap');
+            if (wrap) wrap.style.display = 'none';
+            if (statusEl) { statusEl.style.color = '#15803D'; statusEl.textContent = 'Invoice PDF sent to ' + emailVal + ' ✓'; statusEl.style.display = 'block'; }
+          } else {
+            alert('Error: ' + (res ? res.error : 'Unable to send email.'));
+          }
+        })
+        .catch(function(err) {
+          if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = 'Send Invoice PDF to Email →'; }
+          if (triggerBtn) triggerBtn.disabled = false;
+          alert('Email error: ' + err.message);
+        });
+    }
+
+    window.onload = function() {
+      var params = new URLSearchParams(window.location.search);
+      QUOTE_FILE_ID = (params.get('id') || '').trim();
+      SOURCE_CHANNEL = ((params.get('src') || 'sms').trim().toLowerCase() === 'email') ? 'email' : 'sms';
+      PORTAL_DOC_TYPE = ((params.get('type') || 'estimate').trim().toLowerCase() === 'invoice') ? 'invoice' : 'estimate';
+
+      if (!QUOTE_FILE_ID) {
+        document.getElementById('heroClientName').textContent = 'Invalid Link';
+        document.getElementById('heroClientAddress').textContent = 'Please check the link sent by BrightN Electrical.';
+        showBanner('<div style="color:#B91C1C; font-weight:700;">Missing document ID in link.</div>', false);
+        return;
+      }
+
+      if (PORTAL_DOC_TYPE === 'invoice') {
+        document.title = 'BrightN Electrical — Customer Invoice';
+        var pill = document.querySelector('.hero-portal-pill');
+        if (pill) pill.textContent = 'Customer Invoice';
+        document.getElementById('heroClientName').textContent = 'Loading Invoice...';
+        document.getElementById('heroClientAddress').textContent = 'Please wait while we retrieve your invoice';
+        document.getElementById('stateMessageBox').innerHTML = '<div style="font-weight:700; color:#475569;">Loading invoice details...</div>';
+
+        fetch(API_URL + '?api=1&type=invoice&id=' + encodeURIComponent(QUOTE_FILE_ID))
+          .then(function(r) { return r.json(); })
+          .then(function(res) {
+            if (!res || !res.success) {
+              document.getElementById('heroClientName').textContent = 'Invoice Not Found';
+              document.getElementById('heroClientAddress').textContent = '';
+              showBanner('<div style="color:#B91C1C; font-weight:700;">' + escapeHtml(res ? res.error : 'Unable to load invoice.') + '</div>', false);
+              return;
+            }
+            var job = res.job || {}; var sum = res.summary || {};
+            loadedJobMeta = job;
+            var addrParts = splitAddressLines(job.address);
+            var paddedNum = formatEstimateNum(job.invoiceNumber);
+
+            document.getElementById('heroClientName').textContent = job.clientName || 'Customer';
+            document.getElementById('heroClientAddress').textContent = addrParts.street || '';
+            var cityEl = document.getElementById('heroClientCity');
+            cityEl.textContent = addrParts.cityProv || ''; cityEl.style.display = addrParts.cityProv ? 'block' : 'none';
+            var postalEl = document.getElementById('heroClientPostal');
+            postalEl.textContent = addrParts.postal || ''; postalEl.style.display = addrParts.postal ? 'block' : 'none';
+
+            if (paddedNum) {
+              var badge = document.getElementById('heroEstBadge');
+              badge.textContent = 'INV #' + paddedNum; badge.style.display = 'inline-block';
+              var cardBadge = document.getElementById('cardEstNum');
+              if (cardBadge) cardBadge.textContent = 'INVOICE ' + paddedNum;
+            }
+
+            var tabBar = document.querySelector('.portal-tab-bar');
+            if (tabBar) tabBar.style.display = 'none';
+            document.getElementById('signatureFormCard').style.display = 'none';
+            var summaryTitle = document.querySelector('#tabPanelEstimate .vf-summary-title');
+            if (summaryTitle) summaryTitle.textContent = 'Invoice Breakdown';
+            var grandLabel = document.querySelector('#tabPanelEstimate .vf-grand-total span');
+            if (grandLabel) grandLabel.textContent = 'Invoice Total';
+
+            var scopeHtml = ''; var items = sum.items || [];
+            if (items.length === 0) {
+              scopeHtml = '<div class="vf-scope-row"><span class="vf-scope-desc">Electrical Services</span><span class="vf-scope-qty">1</span></div>';
+            } else {
+              items.forEach(function(item) {
+                scopeHtml += '<div class="vf-scope-row"><span class="vf-scope-desc">' + escapeHtml(item.description) + '</span><span class="vf-scope-qty">' + escapeHtml(item.qty || '1') + '</span></div>';
+              });
+            }
+            document.getElementById('scopeItemsContainer').innerHTML = scopeHtml;
+            document.getElementById('sumSubtotal').textContent = sum.subtotal || '$0.00';
+            var adjRow = document.getElementById('sumAdjustmentRow');
+            if (adjRow) {
+              if (sum.adjustment && sum.adjustment !== '$0.00' && sum.adjustment !== '0') {
+                adjRow.style.display = 'flex';
+                document.getElementById('sumAdjustment').textContent = sum.adjustment;
+              } else adjRow.style.display = 'none';
+            }
+            document.getElementById('sumHst').textContent = sum.hst || '$0.00';
+            document.getElementById('sumTotal').textContent = sum.total || '$0.00';
+            document.getElementById('approvalContentWrap').style.display = 'block';
+            showBanner(buildInvoiceActionsBannerHtml(res.invoiceDate), false);
+          })
+          .catch(function(err) {
+            showBanner('<div style="color:#B91C1C; font-weight:700;">Connection error: ' + escapeHtml(err.message) + '</div>', false);
+          });
+        return;
+      }
+
+      fetch(API_URL + '?api=1&type=estimate&id=' + encodeURIComponent(QUOTE_FILE_ID))
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          if (!res || !res.success) {
+            document.getElementById('heroClientName').textContent = 'Estimate Not Found';
+            document.getElementById('heroClientAddress').textContent = '';
+            showBanner('<div style="color:#B91C1C; font-weight:700;">' + escapeHtml(res ? res.error : 'Unable to load quote.') + '</div>', false);
+            return;
+          }
+          var job = res.job || {}; var sum = res.summary || {};
+          loadedJobMeta = job;
+          var addrParts = splitAddressLines(job.address);
+          var paddedNum = formatEstimateNum(job.estimateNumber);
+
+          document.getElementById('heroClientName').textContent = job.clientName || 'Customer';
+          document.getElementById('heroClientAddress').textContent = addrParts.street || '';
+          var cityEl = document.getElementById('heroClientCity');
+          cityEl.textContent = addrParts.cityProv || ''; cityEl.style.display = addrParts.cityProv ? 'block' : 'none';
+          var postalEl = document.getElementById('heroClientPostal');
+          postalEl.textContent = addrParts.postal || ''; postalEl.style.display = addrParts.postal ? 'block' : 'none';
+
+          if (paddedNum) {
+            var badge = document.getElementById('heroEstBadge');
+            badge.textContent = '#' + paddedNum; badge.style.display = 'inline-block';
+            var cardBadge = document.getElementById('cardEstNum');
+            if (cardBadge) cardBadge.textContent = 'ESTIMATE ' + paddedNum;
+            var termsBadge = document.getElementById('termsEstNum');
+            if (termsBadge) termsBadge.textContent = 'ESTIMATE ' + paddedNum;
+          }
+
+          document.getElementById('customerPrintedName').value = job.clientName || '';
+          var scopeHtml = ''; var items = sum.items || [];
+          if (items.length === 0) {
+            scopeHtml = '<div class="vf-scope-row"><span class="vf-scope-desc">Electrical Scope of Work</span><span class="vf-scope-qty">1</span></div>';
+          } else {
+            items.forEach(function(item) {
+              scopeHtml += '<div class="vf-scope-row"><span class="vf-scope-desc">' + escapeHtml(item.description) + '</span><span class="vf-scope-qty">' + escapeHtml(item.qty || '1') + '</span></div>';
+            });
+          }
+          document.getElementById('scopeItemsContainer').innerHTML = scopeHtml;
+          document.getElementById('sumSubtotal').textContent = sum.subtotal || '$0.00';
+          document.getElementById('sumHst').textContent = sum.hst || '$0.00';
+          document.getElementById('sumTotal').textContent = sum.total || '$0.00';
+
+          if (res.alreadyAccepted) {
+            showBanner(
+              buildPostSignatureBannerHtml(
+                'Estimate Already Accepted',
+                'This estimate has already been signed and approved' + (res.signedDate ? (' on <strong>' + escapeHtml(res.signedDate) + '</strong>') : '') + '.'
+              ),
+              true
+            );
+            document.getElementById('approvalContentWrap').style.display = 'block';
+            document.getElementById('signatureFormCard').style.display = 'none';
+            return;
+          }
+
+          document.getElementById('stateMessageBox').style.display = 'none';
+          document.getElementById('approvalContentWrap').style.display = 'block';
+          initSignatureCanvas();
+        })
+        .catch(function(err) {
+          showBanner('<div style="color:#B91C1C; font-weight:700;">Connection error: ' + escapeHtml(err.message) + '</div>', false);
+        });
+    };
+
+    function submitApprovalForm() {
+      var nameVal = (document.getElementById('customerPrintedName').value || '').trim();
+      if (!nameVal) { alert('Please enter your full name before submitting.'); document.getElementById('customerPrintedName').focus(); return; }
+      if (!hasSignatureInk) { alert('Please draw your signature inside the signature box.'); return; }
+
+      var btn = document.getElementById('btnSubmitApproval');
+      btn.disabled = true; btn.textContent = 'Submitting Approval...';
+
+      apiPost({
+        action: 'submitApproval',
+        fileId: QUOTE_FILE_ID,
+        customerName: nameVal,
+        signatureDataUrl: canvas.toDataURL('image/png')
+      })
+        .then(function(res) {
+          if (res && res.success) {
+            if (res.customerEmail) loadedJobMeta.email = res.customerEmail;
+            if (res.customerPhone) loadedJobMeta.phone = res.customerPhone;
+            loadedJobMeta.clientName = nameVal;
+            document.getElementById('signatureFormCard').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showBanner(
+              buildPostSignatureBannerHtml(
+                'Thank You! Estimate Accepted',
+                'Your signature has been recorded and <strong>BrightN Electrical</strong> has been notified. Save or email yourself a signed copy below:'
+              ),
+              true
+            );
+          } else {
+            btn.disabled = false; btn.textContent = 'Accept & Sign Estimate';
+            alert('Error: ' + (res ? res.error : 'Unable to submit approval.'));
+          }
+        })
+        .catch(function(err) {
+          btn.disabled = false; btn.textContent = 'Accept & Sign Estimate';
+          alert('Server Error: ' + err.message);
+        });
+    }
+
+    (function initHeroSmoke() {
+      var smokeCanvas = document.getElementById('smokeCanvas');
+      if (!smokeCanvas) return;
+      var sCtx = smokeCanvas.getContext('2d');
+      var w = 0, h = 0, wisps = [];
+      function resize() {
+        var rect = smokeCanvas.parentElement.getBoundingClientRect();
+        w = smokeCanvas.width = rect.width; h = smokeCanvas.height = rect.height;
+      }
+      function makeWisp(randY) {
+        return { x: Math.random() * w, y: randY ? Math.random() * h : h + 18, vx: (Math.random() - 0.5) * 0.25, vy: -(0.22 + Math.random() * 0.3), r: 36 + Math.random() * 48, life: 0, max: 140 + Math.random() * 90 };
+      }
+      resize();
+      for (var i = 0; i < 14; i++) wisps.push(makeWisp(true));
+      window.addEventListener('resize', resize);
+      function tick() {
+        sCtx.clearRect(0, 0, w, h);
+        for (var i = 0; i < wisps.length; i++) {
+          var p = wisps[i]; p.life++; p.x += p.vx; p.y += p.vy;
+          if (p.life >= p.max || p.y + p.r < -20) { wisps[i] = makeWisp(false); continue; }
+          var a = Math.sin((p.life / p.max) * Math.PI) * 0.16;
+          var g = sCtx.createRadialGradient(p.x, p.y, p.r * 0.1, p.x, p.y, p.r);
+          g.addColorStop(0, 'rgba(255, 255, 255, ' + a + ')');
+          g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          sCtx.fillStyle = g; sCtx.beginPath(); sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); sCtx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>
